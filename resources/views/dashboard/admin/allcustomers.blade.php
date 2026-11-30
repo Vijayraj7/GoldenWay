@@ -566,6 +566,54 @@ $i = 0;
             text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
         }
 
+        .btn-edit-member {
+            margin-left: auto;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            background: rgba(255, 215, 0, 0.08);
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            font-size: 0.78rem;
+            padding: 0;
+        }
+
+        .btn-edit-member:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .edit-modal-content {
+            background: linear-gradient(145deg, #0c0e1a, #101322) !important;
+            border: 1px solid rgba(255, 215, 0, 0.25) !important;
+            border-radius: 18px !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75) !important;
+            color: var(--text-main);
+        }
+
+        .edit-modal-input {
+            background: #070913 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            color: #ffffff !important;
+            border-radius: 10px !important;
+            padding: 10px 14px !important;
+            font-size: 0.86rem !important;
+        }
+
+        .edit-modal-input:focus {
+            border-color: var(--gold) !important;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.12) !important;
+            outline: none;
+        }
+
         .ref-cell {
             color: var(--text-sub);
             font-size: 0.76rem;
@@ -893,6 +941,24 @@ $i = 0;
                             </div>
                         </div>
 
+                        @if ($errors->any())
+                            @if ($errors->has('success'))
+                            <div class="alert mb-4" style="background: rgba(0, 255, 135, 0.1); border: 1px solid rgba(0, 255, 135, 0.3); color: #00ff87; border-radius: 12px; padding: 12px 16px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 8px;">
+                                <i class="bx bx-check-circle" style="font-size: 1.15rem;"></i>
+                                <span>{{ $errors->first('success') }}</span>
+                            </div>
+                            @endif
+                            @if (count($errors->all()) > count($errors->get('success')))
+                            <div class="alert mb-4" style="background: rgba(255, 107, 107, 0.1); border: 1px solid rgba(255, 107, 107, 0.35); color: #ff6b6b; border-radius: 12px; padding: 12px 16px; font-weight: 600; font-size: 0.85rem;">
+                                @foreach ($errors->all() as $error)
+                                    @if ($error !== $errors->first('success'))
+                                    <div style="display: flex; align-items: center; gap: 8px;"><i class="bx bx-error-circle" style="font-size: 1.1rem;"></i><span>{{ $error }}</span></div>
+                                    @endif
+                                @endforeach
+                            </div>
+                            @endif
+                        @endif
+
                         <!-- Stats Grid -->
                         <div class="stat-grid">
                             <div class="stat-card s-gold">
@@ -1071,6 +1137,18 @@ $i = 0;
                                                     <div class="mem-initial">{{ $initials }}</div>
                                                     @endif
                                                     <a href="/admin/user/{{ $cstomer->id }}" class="mem-link">{{ $cstomer->name }}</a>
+                                                    <button
+                                                        type="button"
+                                                        class="btn-edit-member"
+                                                        title="Edit customer details"
+                                                        data-id="{{ $cstomer->id }}"
+                                                        data-uid="{{ $cstomer->uid }}"
+                                                        data-name="{{ $cstomer->name }}"
+                                                        data-email="{{ $cstomer->email }}"
+                                                        data-phone="{{ $cstomer->vphone ?: ($cstomer->phone ?? '') }}"
+                                                        onclick="openEditCustomerModal(this)">
+                                                        <i class="bx bx-edit-alt"></i>
+                                                    </button>
                                                 </div>
                                             </td>
 
@@ -1201,6 +1279,48 @@ $i = 0;
         <div class="layout-overlay layout-menu-toggle"></div>
     </div>
 
+    <!-- Edit Customer Modal -->
+    <div class="modal fade" id="editCustomerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content edit-modal-content">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 18px 22px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 215, 0, 0.12); border: 1px solid rgba(255, 215, 0, 0.25); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.15rem;">
+                            <i class="bx bx-edit-alt"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title text-white mb-0" style="font-weight: 700; font-size: 1rem;">Edit Customer</h5>
+                            <small id="edit_customer_uid_label" style="color: var(--gold); font-size: 0.72rem; font-weight: 600;"></small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1);"></button>
+                </div>
+                <form action="/admin/customer/update-details" method="POST">
+                    @csrf
+                    <input type="hidden" name="customer_id" id="edit_customer_id">
+                    <div class="modal-body" style="padding: 20px 22px;">
+                        <div class="mb-3">
+                            <label for="edit_customer_name" class="form-label" style="color: var(--text-sub); font-size: 0.78rem; font-weight: 600;">Full Name</label>
+                            <input type="text" name="name" id="edit_customer_name" class="form-control edit-modal-input" placeholder="Enter customer name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit_customer_email" class="form-label" style="color: var(--text-sub); font-size: 0.78rem; font-weight: 600;">Email Address</label>
+                            <input type="email" name="email" id="edit_customer_email" class="form-control edit-modal-input" placeholder="Enter email address" required>
+                        </div>
+                        <div class="mb-1">
+                            <label for="edit_customer_phone" class="form-label" style="color: var(--text-sub); font-size: 0.78rem; font-weight: 600;">Phone Number</label>
+                            <input type="text" name="phone" id="edit_customer_phone" class="form-control edit-modal-input" placeholder="Enter phone number">
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 14px 22px;">
+                        <button type="button" class="btn" data-bs-dismiss="modal" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--text-sub); border-radius: 10px; font-size: 0.82rem; font-weight: 600; padding: 8px 16px;">Cancel</button>
+                        <button type="submit" class="btn" style="background: linear-gradient(135deg, #ffd700, #ff9f43); color: #05060b; border: none; border-radius: 10px; font-size: 0.82rem; font-weight: 700; padding: 8px 18px;">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script src="/assets/vendor/libs/jquery/jquery.js"></script>
     <script src="/assets/vendor/libs/popper/popper.js"></script>
     <script src="/assets/vendor/js/bootstrap.js"></script>
@@ -1210,6 +1330,18 @@ $i = 0;
     <script src="/assets/js/main.js"></script>
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <script>
+        function openEditCustomerModal(btn) {
+            document.getElementById('edit_customer_id').value = btn.getAttribute('data-id') || '';
+            document.getElementById('edit_customer_uid_label').textContent = 'UID: ' + (btn.getAttribute('data-uid') || '');
+            document.getElementById('edit_customer_name').value = btn.getAttribute('data-name') || '';
+            document.getElementById('edit_customer_email').value = btn.getAttribute('data-email') || '';
+            document.getElementById('edit_customer_phone').value = btn.getAttribute('data-phone') || '';
+
+            var modalEl = document.getElementById('editCustomerModal');
+            var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modal.show();
+        }
+
         function copyToClipboard(text, element) {
             navigator.clipboard.writeText(text).then(function() {
                 var originalText = element.innerText;

@@ -218,4 +218,48 @@ class AdminDashboard extends Controller
         return redirect()->back()->withErrors(['success' => $message]);
     }
 
+    public function updateCustomerDetails(Request $rqs)
+    {
+        checkadmin();
+        $rqs->validate([
+            'customer_id' => 'required|exists:customers,id',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'phone' => 'nullable|string|max:50',
+        ]);
+
+        $ve = DB::table('customers')->where('id', $rqs->input('customer_id'))->first();
+        if ($ve == null) {
+            return redirect()->back()->withErrors(['error' => 'Customer not found.']);
+        }
+
+        $email = trim($rqs->input('email'));
+        $emailExists = DB::table('customers')
+            ->where('email', $email)
+            ->where('id', '!=', $ve->id)
+            ->exists();
+
+        if ($emailExists) {
+            return redirect()->back()->withErrors(['error' => 'Email is already in use by another customer.']);
+        }
+
+        $name = trim($rqs->input('name'));
+        $phone = trim((string) $rqs->input('phone', ''));
+
+        $updateData = [
+            'name' => $name,
+            'email' => $email,
+            'phone' => $phone !== '' ? $phone : null,
+        ];
+
+        if (!empty($ve->vphone)) {
+            $updateData['vphone'] = $phone !== '' ? $phone : null;
+        }
+
+        DB::table('customers')->where('id', $ve->id)->update($updateData);
+        \App\Models\User::where('email', $ve->uid)->update(['name' => $name]);
+
+        return redirect()->back()->withErrors(['success' => 'Customer details updated successfully!']);
+    }
+
 }

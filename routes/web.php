@@ -88,6 +88,7 @@ Route::get('/admin/transferfund/free', 'App\Http\Controllers\AdminDashboard@tran
 Route::get('/admin/autopool/history', 'App\Http\Controllers\AdminDashboard@adminAutopoolHistory');
 Route::get('/admin/subscription/history', 'App\Http\Controllers\AdminDashboard@adminSubscriptionHistory');
 Route::post('/admin/customer/change-password', 'App\Http\Controllers\AdminDashboard@changePassword');
+Route::post('/admin/customer/update-details', 'App\Http\Controllers\AdminDashboard@updateCustomerDetails');
 
 //dashboard
 Route::get('/dashboard', 'App\Http\Controllers\DashBoardController@dashboard');
