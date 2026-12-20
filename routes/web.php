@@ -24,6 +24,9 @@ Route::get('/register/sent', function () {
 Route::get('/', function () {
     return view('mainhome', ['cn' => 'Customer']);
 });
+Route::get('/wsr', function () {
+    return view('wsr');
+});
 Route::get('/login', function () {
     if (session_status() !== PHP_SESSION_ACTIVE) {
         session_start();
