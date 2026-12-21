@@ -51,6 +51,59 @@ if (count($plans) == 0) {
             --secondary-color: #f9a826ff
         }
 
+        .usdt-alert-ticker {
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(249, 168, 38, 0.16), rgba(255, 107, 107, 0.14), rgba(249, 168, 38, 0.16));
+            border-top: 1px solid rgba(249, 168, 38, 0.35);
+            border-bottom: 1px solid rgba(249, 168, 38, 0.35);
+            padding: 9px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .usdt-alert-track {
+            display: flex;
+            width: max-content;
+            animation: usdtTickerScroll 24s linear infinite;
+        }
+
+        .usdt-alert-ticker:hover .usdt-alert-track {
+            animation-play-state: paused;
+        }
+
+        .usdt-alert-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            padding-right: 48px;
+            color: #ffd166;
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .usdt-alert-badge {
+            background: #f9a826;
+            color: #0b0e17;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes usdtTickerScroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
     </style>
     @if (!isTest())
     <div class="tradingview-widget-container" style="position: relative; z-index: 2000;">
@@ -115,6 +168,27 @@ if (count($plans) == 0) {
                 <!-- Navbar -->
                 @include('dashboard.dcards.nav')
                 <!-- / Navbar -->
+                <!-- USDT Early Withdrawal Alert Ticker -->
+                <div class="usdt-alert-ticker" role="region" aria-label="Important USDT Withdrawal Alert">
+                    <div class="usdt-alert-track">
+                        <span class="usdt-alert-item">
+                            <span class="usdt-alert-badge">Alert</span>
+                            Important Notice: Please withdraw your USDT early to secure your USDT amount.
+                        </span>
+                        <span class="usdt-alert-item">
+                            <span class="usdt-alert-badge">Alert</span>
+                            Important Notice: Please withdraw your USDT early to secure your USDT amount.
+                        </span>
+                        <span class="usdt-alert-item">
+                            <span class="usdt-alert-badge">Alert</span>
+                            Important Notice: Please withdraw your USDT early to secure your USDT amount.
+                        </span>
+                        <span class="usdt-alert-item">
+                            <span class="usdt-alert-badge">Alert</span>
+                            Important Notice: Please withdraw your USDT early to secure your USDT amount.
+                        </span>
+                    </div>
+                </div>
                 <!-- Content wrapper -->
                 <div class="content-wrapper">
                     <!-- Content -->
