@@ -168,24 +168,24 @@ if (count($plans) == 0) {
                 <!-- Navbar -->
                 @include('dashboard.dcards.nav')
                 <!-- / Navbar -->
-                <!-- USDT Early Withdrawal Alert Ticker -->
-                <div class="usdt-alert-ticker" role="region" aria-label="Important USDT Withdrawal Alert">
+                <!-- Account Security Alert Ticker -->
+                <div class="usdt-alert-ticker" role="region" aria-label="Important Account Security Alert">
                     <div class="usdt-alert-track">
                         <span class="usdt-alert-item">
-                            <span class="usdt-alert-badge">Alert</span>
-                            Important Notice: Please withdraw your USDT early to secure your USDT amount.
+                            <span class="usdt-alert-badge">Security</span>
+                            Security Notice: All customers are strongly advised to use a strong, unique password to keep their accounts secure.
                         </span>
                         <span class="usdt-alert-item">
-                            <span class="usdt-alert-badge">Alert</span>
-                            Important Notice: Please withdraw your USDT early to secure your USDT amount.
+                            <span class="usdt-alert-badge">Security</span>
+                            Security Notice: All customers are strongly advised to use a strong, unique password to keep their accounts secure.
                         </span>
                         <span class="usdt-alert-item">
-                            <span class="usdt-alert-badge">Alert</span>
-                            Important Notice: Please withdraw your USDT early to secure your USDT amount.
+                            <span class="usdt-alert-badge">Security</span>
+                            Security Notice: All customers are strongly advised to use a strong, unique password to keep their accounts secure.
                         </span>
                         <span class="usdt-alert-item">
-                            <span class="usdt-alert-badge">Alert</span>
-                            Important Notice: Please withdraw your USDT early to secure your USDT amount.
+                            <span class="usdt-alert-badge">Security</span>
+                            Security Notice: All customers are strongly advised to use a strong, unique password to keep their accounts secure.
                         </span>
                     </div>
                 </div>
